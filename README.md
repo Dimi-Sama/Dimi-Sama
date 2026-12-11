@@ -51,11 +51,7 @@ Aussi connu sous le nom de · Also known as **ShikiKaizer_** — [X (@11cherxn_)
 
 <div align="center">
 
-<a href="https://github.com/Dimi-Sama/OrbitalsPCRecomp"><img src="https://raw.githubusercontent.com/Dimi-Sama/Dimi-Sama/live/m-orbitals.svg" alt="Orbitals PC : un jeu Switch 2 en natif sur PC" width="100%"></a>
-<img src="https://raw.githubusercontent.com/Dimi-Sama/Dimi-Sama/live/m-apex.svg" alt="Apex Studio : add-on Blender, en test" width="100%">
-<a href="https://github.com/Dimi-Sama/open-games-awards"><img src="https://raw.githubusercontent.com/Dimi-Sama/Dimi-Sama/live/m-oga.svg" alt="Open Games Awards" width="100%"></a>
-<img src="https://raw.githubusercontent.com/Dimi-Sama/Dimi-Sama/live/m-fgo.svg" alt="FGO Arcade Portable : dépôt privé" width="100%">
-<img src="https://raw.githubusercontent.com/Dimi-Sama/Dimi-Sama/live/m-homelab.svg" alt="Homelab : NAS et serveur Debian" width="100%">
+<a href="https://github.com/Dimi-Sama/OrbitalsPCRecomp"><img src="https://raw.githubusercontent.com/Dimi-Sama/Dimi-Sama/live/m-orbitals.svg" alt="Orbitals PC : un jeu Switch 2 en natif sur PC" width="49%"></a> <a href="https://github.com/Dimi-Sama/apex-studio"><img src="https://raw.githubusercontent.com/Dimi-Sama/Dimi-Sama/live/m-apex.svg" alt="Apex Studio : add-on Blender, en test" width="49%"></a> <a href="https://github.com/Dimi-Sama/open-games-awards"><img src="https://raw.githubusercontent.com/Dimi-Sama/Dimi-Sama/live/m-oga.svg" alt="Open Games Awards" width="49%"></a> <img src="https://raw.githubusercontent.com/Dimi-Sama/Dimi-Sama/live/m-fgo.svg" alt="FGO Arcade Portable : dépôt pas encore prêt" width="49%"> <img src="https://raw.githubusercontent.com/Dimi-Sama/Dimi-Sama/live/m-homelab.svg" alt="Homelab : NAS et serveur Debian" width="49%">
 
 </div>
 

@@ -18,13 +18,13 @@ const ago = (iso) => {
   return d < 31 ? `il y a ${d} j` : d < 365 ? `il y a ${Math.floor(d / 30)} mois` : `il y a ${Math.floor(d / 365)} an${d < 730 ? "" : "s"}`;
 };
 
-/* Les missions. `repo` : données en direct si le dépôt est public, sinon la carte reste fixe. */
+/* Les missions. `repo` : données en direct et lien ; sans dépôt, la carte reste fixe. */
 const MISSIONS = [
-  { file: "m-orbitals", repo: "OrbitalsPCRecomp", title: "ORBITALS PC", accent: C.magenta, d1: "Un jeu Switch 2 en natif sur PC, sans émulateur.", d2: "Windows · Linux · Steam Deck", status: "EN LIGNE" },
-  { file: "m-apex", repo: "apex-studio", title: "APEX STUDIO", accent: C.cyan, d1: "Add-on Blender : les voitures et circuits de tes jeux,", d2: "animés façon anime.", status: "EN TEST" },
+  { file: "m-orbitals", repo: "OrbitalsPCRecomp", title: "ORBITALS PC", accent: C.magenta, d1: "Un jeu Switch 2 en natif sur PC,", d2: "sans émulateur. Windows, Linux, Deck.", status: "EN LIGNE" },
+  { file: "m-apex", repo: "apex-studio", title: "APEX STUDIO", accent: C.cyan, d1: "Add-on Blender : les voitures et", d2: "circuits de tes jeux, façon anime.", status: "EN TEST" },
   { file: "m-oga", repo: "open-games-awards", title: "OPEN GAMES AWARDS", accent: C.blue, d1: "Vote, dashboard, recommandations IA", d2: "et profils de joueurs (K-Means).", status: "EN LIGNE" },
   { file: "m-fgo", title: "FGO ARCADE // PORTABLE", accent: C.yellow, d1: "Libérer un jeu d'arcade de sa borne :", d2: "moteur Vulkan maison + lanceur.", status: "CLASSIFIÉ", reward: "60 FPS · saccades ÷ 4" },
-  { file: "m-homelab", title: "HOMELAB // NAS + DEBIAN", accent: C.violet, d1: "Stockage fiable + serveur de calcul,", d2: "accès distant chiffré, tout automatisé.", status: "EN LIGNE", reward: "16 To · 2 disques de marge" },
+  { file: "m-homelab", title: "HOMELAB // NAS + DEBIAN", accent: C.violet, d1: "Stockage fiable + serveur de calcul,", d2: "accès distant chiffré, automatisé.", status: "EN LIGNE", reward: "16 To · 2 disques de marge" },
 ];
 
 async function gql(query) {
@@ -69,37 +69,37 @@ const FRAME = (W, H, accent, label, body, extra = "") => `<svg xmlns="http://www
 const text = (x, y, size, fill, s, more = "") => `<text x="${x}" y="${y}" font-family="${MONO}" font-size="${size}" fill="${fill}" ${more}>${esc(s)}</text>`;
 
 function mission(m, n, repo) {
-  const W = 900, H = 150;
+  const W = 436, H = 172;
   const history = repo?.defaultBranchRef?.target.history.nodes || [];
   const weeks = Array(12).fill(0);
   history.forEach((c) => { const w = 11 - Math.floor((Date.now() - new Date(c.committedDate)) / (7 * 864e5)); if (w >= 0) weeks[w] += 1; });
   const top = Math.max(1, ...weeks);
+  // activité des 12 dernières semaines, à droite du titre
   const bars = repo ? weeks.map((v, i) => {
-    const h = Math.max(3, Math.round((v / top) * 52)), x = 640 + i * 19;
-    return `<rect x="${x}" y="${106 - h}" width="13" height="${h}" fill="${v ? m.accent : "#14213F"}"><animate attributeName="height" values="0;${h}" dur="${0.5 + i * 0.07}s"/><animate attributeName="y" values="106;${106 - h}" dur="${0.5 + i * 0.07}s"/></rect>`;
-  }).join("") : "";
-  const stats = repo
-    ? [`★ ${repo.stargazerCount}`, `⑂ ${repo.forkCount}`, repo.latestRelease?.tagName, `signal : ${ago(repo.pushedAt)}`].filter(Boolean)
-    : [m.reward || "dépôt bientôt ouvert"];
-  let x = 24;
-  const chips = stats.map((s) => {
-    const w = Math.round(s.length * 8.2) + 20;
-    const out = `<rect x="${x}" y="116" width="${w}" height="22" fill="#050914" stroke="${m.accent}" stroke-opacity=".55"/>` + text(x + 10, 131, 13, C.yellow, s, `font-weight="700" textLength="${w - 20}" lengthAdjust="spacingAndGlyphs"`);
-    x += w + 10;
+    const h = Math.max(2, Math.round((v / top) * 30)), x = 318 + i * 8;
+    return `<rect x="${x}" y="${72 - h}" width="5" height="${h}" fill="${v ? m.accent : "#1A2A52"}"><animate attributeName="height" values="0;${h}" dur="${0.4 + i * 0.07}s"/><animate attributeName="y" values="72;${72 - h}" dur="${0.4 + i * 0.07}s"/></rect>`;
+  }).join("") : `<g transform="translate(386 62)" fill="none" stroke="${m.accent}"><circle r="15" stroke-dasharray="16 7" stroke-width="1.6"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="7s" repeatCount="indefinite"/></circle><path d="M-24 0H-8M8 0H24M0 -24V-8M0 8V24" stroke-opacity=".6"/></g>`;
+  const chips = repo
+    ? [repo.stargazerCount ? `★ ${repo.stargazerCount}` : null, repo.latestRelease?.tagName, `signal : ${ago(repo.pushedAt)}`].filter(Boolean)
+    : [m.reward];
+  let x = 22;
+  const row = chips.map((c) => {
+    const w = Math.round(c.length * 7.4) + 16;
+    const out = `<rect x="${x}" y="141" width="${w}" height="21" fill="#050914" stroke="${m.accent}" stroke-opacity=".55"/>` + text(x + 8, 156, 12, C.yellow, c, `font-weight="700" textLength="${w - 16}" lengthAdjust="spacingAndGlyphs"`);
+    x += w + 8;
     return out;
   }).join("");
-  const right = repo
-    ? bars + text(640, 126, 10, C.mute, "COMMITS · 12 DERNIÈRES SEMAINES", `letter-spacing="1.5"`)
-    : `<g transform="translate(752 80)" fill="none" stroke="${m.accent}"><circle r="40" stroke-opacity=".35"/><circle r="28" stroke-dasharray="40 14" stroke-width="2"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="7s" repeatCount="indefinite"/></circle><path d="M-52 0H-20M20 0H52M0 -52V-20M0 20V52" stroke-opacity=".6"/></g>`;
-  const title = (fill, dx, phase) => `<text x="24" y="62" font-family="${HEAD}" font-size="34" letter-spacing="2" fill="${fill}" opacity=".85">${esc(m.title)}<animateTransform attributeName="transform" type="translate" calcMode="discrete" values="0 0;${dx} 1;${-dx} -1;0 0" keyTimes="0;${phase};${phase + 0.03};1" dur="5s" repeatCount="indefinite"/></text>`;
-  const body = `<circle cx="${W - 60}" cy="${H}" r="150" fill="${m.accent}" opacity=".07"/>
-${text(24, 26, 11, m.accent, `CONTRAT // 0${n}`, `letter-spacing="3"`)}
-<rect x="${W - 168}" y="11" width="124" height="21" fill="none" stroke="${m.accent}"/>
-<circle cx="${W - 156}" cy="21.5" r="3.5" fill="${m.accent}"><animate attributeName="opacity" values="1;.15;1" dur="1.5s" repeatCount="indefinite"/></circle>
-${text(W - 100, 26, 11, m.accent, m.status, `text-anchor="middle" letter-spacing="2"`)}
-${title(C.magenta, 4, 0.9)}${title(C.cyan, -3, 0.91)}<text x="24" y="62" font-family="${HEAD}" font-size="34" letter-spacing="2" fill="${C.ice}">${esc(m.title)}</text>
-${text(24, 86, 13, "#9FB4D9", m.d1)}${text(24, 104, 13, "#9FB4D9", m.d2)}${chips}${right}`;
-  return FRAME(W, H, m.accent, `${m.title} : ${m.d1} ${m.d2} ${stats.join(", ")}`, body);
+  const size = m.title.length > 18 ? 23 : 25;
+  const title = (fill, dx, phase) => `<text x="22" y="68" font-family="${HEAD}" font-size="${size}" letter-spacing="1" fill="${fill}" opacity=".85">${esc(m.title)}<animateTransform attributeName="transform" type="translate" calcMode="discrete" values="0 0;${dx} 1;${-dx} -1;0 0" keyTimes="0;${phase};${phase + 0.03};1" dur="5s" repeatCount="indefinite"/></text>`;
+  const body = `<circle cx="${W - 20}" cy="${H - 10}" r="90" fill="${m.accent}" opacity=".08"/>
+${text(22, 28, 12, m.accent, `CONTRAT // 0${n}`, `letter-spacing="3"`)}
+<rect x="${W - 150}" y="13" width="118" height="21" fill="none" stroke="${m.accent}"/>
+<circle cx="${W - 139}" cy="23.5" r="3" fill="${m.accent}"><animate attributeName="opacity" values="1;.15;1" dur="1.5s" repeatCount="indefinite"/></circle>
+${text(W - 85, 28, 11, m.accent, m.status, `text-anchor="middle" letter-spacing="2"`)}
+${title(C.magenta, 3, 0.9)}${title(C.cyan, -2, 0.91)}<text x="22" y="68" font-family="${HEAD}" font-size="${size}" letter-spacing="1" fill="${C.ice}">${esc(m.title)}</text>
+${text(22, 102, 13, "#9FB4D9", m.d1)}${text(22, 122, 13, "#9FB4D9", m.d2)}
+<line x1="22" y1="133" x2="${W - 22}" y2="133" stroke="${m.accent}" stroke-opacity=".35"/>${row}${bars}`;
+  return FRAME(W, H, m.accent, `${m.title} : ${m.d1} ${m.d2} ${chips.join(", ")}`, body);
 }
 
 function stats(u, repos) {
