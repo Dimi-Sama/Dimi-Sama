@@ -155,47 +155,6 @@ function loadout() {
 <text x="${W - 16}" y="${H - 10}" text-anchor="end" font-family="${MONO}" font-size="10" fill="${C.mute}">niveaux indicatifs</text><rect width="${W}" height="${H}" fill="url(#scan)"/></svg>`;
 }
 
-/* ============================== CARTES DE MISSIONS ============================== */
-function card(i, accent, title, d1, d2, status, statusColor, reward) {
-  const W = 436, H = 172;
-  const tw = Math.round(title.length * 13.6);
-  const pts = `0,0 ${W - 26},0 ${W},26 ${W},${H} 26,${H} 0,${H - 26}`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(title)} : ${esc(d1 + " " + d2)} Statut : ${esc(status)}. ${esc(reward)}">
-<defs>${DEFS}<clipPath id="k"><polygon points="${pts}"/></clipPath>
-<linearGradient id="hl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${accent}" stop-opacity="0"/><stop offset=".5" stop-color="${accent}" stop-opacity=".9"/><stop offset="1" stop-color="${accent}" stop-opacity="0"/></linearGradient></defs>
-<polygon points="${pts}" fill="${C.panel}" stroke="${accent}" stroke-width="1.6"/>
-<g clip-path="url(#k)"><rect x="-140" y="0" width="140" height="3" fill="url(#hl)"><animate attributeName="x" from="-140" to="${W}" dur="3.6s" repeatCount="indefinite"/></rect>
-<circle cx="${W - 20}" cy="${H - 10}" r="90" fill="${accent}" opacity=".08"/></g>
-<text x="22" y="30" font-family="${MONO}" font-size="12" letter-spacing="3" fill="${accent}">CONTRAT // 0${i}</text>
-<rect x="${W - 142}" y="14" width="112" height="22" fill="none" stroke="${statusColor}" stroke-width="1.2"/>
-<text x="${W - 86}" y="30" text-anchor="middle" font-family="${MONO}" font-size="12" letter-spacing="2.5" fill="${statusColor}">${esc(status)}<animate attributeName="opacity" values="1;.45;1" dur="2.4s" repeatCount="indefinite"/></text>
-<text x="22" y="72" font-family="${HEAD}" font-size="25" letter-spacing="1.5" fill="${C.ice}" textLength="${tw}" lengthAdjust="spacingAndGlyphs">${esc(title)}</text>
-<text x="22" y="100" font-family="${MONO}" font-size="13" fill="#9FB4D9" textLength="${Math.round(d1.length * 7.75)}" lengthAdjust="spacing">${esc(d1)}</text>
-<text x="22" y="120" font-family="${MONO}" font-size="13" fill="#9FB4D9" textLength="${Math.round(d2.length * 7.75)}" lengthAdjust="spacing">${esc(d2)}</text>
-<line x1="22" y1="136" x2="${W - 22}" y2="136" stroke="${accent}" stroke-opacity=".35"/>
-<text x="22" y="158" font-family="${MONO}" font-size="12" letter-spacing="1.5" fill="${C.mute}">RÉCOMPENSE ▸</text>
-<text x="132" y="158" font-family="${MONO}" font-size="13" font-weight="700" fill="${C.yellow}" textLength="${Math.round(reward.length * 7.9)}" lengthAdjust="spacing">${esc(reward)}</text>
-<rect width="${W}" height="${H}" fill="url(#scan)" clip-path="url(#k)"/></svg>`;
-}
-
-/* ============================== DIVERGENCE (easter egg) ============================== */
-function divergence() {
-  const W = 520, H = 150;
-  const d = "1.130426".split("");
-  let t = "", x = 100;
-  d.forEach((c, i) => {
-    const dot = c === ".";
-    const w = dot ? 18 : 44;
-    t += `<rect x="${x}" y="48" width="${w}" height="66" rx="7" fill="#050914" stroke="${C.violet}" stroke-opacity=".7"/><text x="${x + w / 2}" y="98" text-anchor="middle" font-family="${MONO}" font-size="${dot ? 36 : 44}" font-weight="700" fill="${C.ice}" filter="url(#glow)">${c}`
-      + (dot ? "" : `<animate attributeName="opacity" calcMode="discrete" values="1;1;.3;1;1" keyTimes="0;.${50 + i * 4};.${51 + i * 4};.${54 + i * 4};1" dur="${4 + i * 0.5}s" repeatCount="indefinite"/>`) + `</text>`;
-    x += w + 6;
-  });
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Divergence meter 1.130426 : El Psy Kongroo">
-<defs>${DEFS}</defs><rect width="${W}" height="${H}" rx="6" fill="${C.bg}" stroke="${C.violet}" stroke-opacity=".6"/>
-<text x="${W / 2}" y="28" text-anchor="middle" font-family="${MONO}" font-size="12" letter-spacing="5" fill="${C.mute}">WORLDLINE SHIFT DETECTED</text>${t}
-<text x="${W / 2}" y="138" text-anchor="middle" font-family="${MONO}" font-size="14" letter-spacing="4" fill="${C.yellow}">EL PSY KONGROO</text><rect width="${W}" height="${H}" fill="url(#scan)"/></svg>`;
-}
-
 /* ============================== SÉPARATEUR ============================== */
 function divider() {
   const W = 900, H = 22;
@@ -211,11 +170,6 @@ write("typing.svg", typing());
 write("h-01-roster.svg", header("01", "ROSTER", "MES PERSOS · MON ÂME"));
 write("h-02-missions.svg", header("02", "MISSIONS", "CONTRATS EN COURS"));
 write("h-03-loadout.svg", header("03", "LOADOUT", "CYBERWARE & COMPÉTENCES"));
-write("h-04-acces.svg", header("04", "ACCÈS", "CANAUX DE TRANSMISSION"));
+write("h-04-live.svg", header("04", "LIVE FEED", "SIGNAL EN DIRECT DE GITHUB"));
 write("loadout.svg", loadout());
-write("card-1-oga.svg", card(1, C.cyan, "OPEN GAMES AWARDS", "Vote, dashboard, recommandations IA", "et profils de joueurs (K-Means).", "EN LIGNE", "#3CFF8F", "NDCG ×1,8 vs popularité"));
-write("card-2-fgo.svg", card(2, C.yellow, "FGO ARCADE // PORTABLE", "Libérer un jeu d'arcade de sa borne :", "moteur Vulkan maison + lanceur.", "CLASSIFIÉ", C.yellow, "60 FPS · saccades ÷ 4"));
-write("card-3-orbitals.svg", card(3, C.magenta, "ORBITALS PC", "Un jeu Switch 2 en natif sur PC,", "sans émulateur. 3 bugs, 1 seule cause.", "CLASSIFIÉ", C.magenta, "3 → 1 cause · 59 shaders"));
-write("card-4-homelab.svg", card(4, C.violet, "HOMELAB // NAS + DEBIAN", "Stockage fiable + serveur de calcul,", "accès distant chiffré, tout automatisé.", "EN LIGNE", "#3CFF8F", "16 To · 2 disques de marge"));
-write("divergence.svg", divergence());
 write("divider.svg", divider());

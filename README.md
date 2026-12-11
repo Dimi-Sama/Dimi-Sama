@@ -51,11 +51,15 @@ Aussi connu sous le nom de · Also known as **ShikiKaizer_** — [X (@11cherxn_)
 
 <div align="center">
 
-<a href="https://github.com/Dimi-Sama/open-games-awards"><img src="assets/card-1-oga.svg" alt="Open Games Awards : vote, dashboard, recommandations IA et profils de joueurs. En ligne." width="49%"></a> <img src="assets/card-2-fgo.svg" alt="FGO Arcade Portable : libérer un jeu d'arcade de sa borne. Dépôt privé." width="49%"> <a href="https://github.com/Dimi-Sama/OrbitalsPCRecomp"><img src="assets/card-3-orbitals.svg" alt="Orbitals PC : un jeu Switch 2 en natif sur PC, sans émulateur. Open source, v0.1.5." width="49%"></a> <img src="assets/card-4-homelab.svg" alt="Homelab : un NAS et un serveur Debian, accès distant chiffré, tout automatisé." width="49%">
+<a href="https://github.com/Dimi-Sama/OrbitalsPCRecomp"><img src="https://raw.githubusercontent.com/Dimi-Sama/Dimi-Sama/live/m-orbitals.svg" alt="Orbitals PC : un jeu Switch 2 en natif sur PC" width="100%"></a>
+<img src="https://raw.githubusercontent.com/Dimi-Sama/Dimi-Sama/live/m-apex.svg" alt="Apex Studio : add-on Blender, en test" width="100%">
+<a href="https://github.com/Dimi-Sama/open-games-awards"><img src="https://raw.githubusercontent.com/Dimi-Sama/Dimi-Sama/live/m-oga.svg" alt="Open Games Awards" width="100%"></a>
+<img src="https://raw.githubusercontent.com/Dimi-Sama/Dimi-Sama/live/m-fgo.svg" alt="FGO Arcade Portable : dépôt privé" width="100%">
+<img src="https://raw.githubusercontent.com/Dimi-Sama/Dimi-Sama/live/m-homelab.svg" alt="Homelab : NAS et serveur Debian" width="100%">
 
 </div>
 
-<sub>Les contrats « classifiés » sont des dépôts privés. Orbitals PC est public : récompense débloquée.</sub>
+<sub>Étoiles, versions et activité se mettent à jour toutes les 6 heures. Les contrats « classifiés » sont des dépôts privés.</sub>
 
 <br>
 
@@ -65,24 +69,15 @@ Aussi connu sous le nom de · Also known as **ShikiKaizer_** — [X (@11cherxn_)
 
 <br>
 
-<div align="center"><img src="assets/h-04-acces.svg" alt="04 — ACCÈS" width="100%"></div>
-
-<details>
-<summary><b>▸ ACCÈS RESTREINT — clique pour pirater le terminal</b></summary>
-
-<br>
+<div align="center"><img src="assets/h-04-live.svg" alt="04 — LIVE FEED" width="100%"></div>
 
 <div align="center">
 
-<img src="assets/divergence.svg" alt="Divergence meter 1.130426 — El Psy Kongroo" width="480">
-
-**ShikiKaizer_** sur **[X (@11cherxn_)](https://x.com/11cherxn_)** &nbsp;·&nbsp; **[Instagram](https://www.instagram.com/ShikiKaizer_/)** &nbsp;·&nbsp; **[TikTok](https://www.tiktok.com/@ShikiKaizer_)**
-
-**🐙 [Open Games Awards](https://github.com/Dimi-Sama/open-games-awards)** &nbsp;·&nbsp; **🚀 [Orbitals PC Recomp](https://github.com/Dimi-Sama/OrbitalsPCRecomp)**
+<img src="https://raw.githubusercontent.com/Dimi-Sama/Dimi-Sama/live/stats.svg" alt="Étoiles, forks, pull requests, contributions et langages" width="100%">
+<img src="https://raw.githubusercontent.com/Dimi-Sama/Dimi-Sama/live/skyline.svg" alt="Activité de l'année en forme de ville" width="100%">
+<img src="https://raw.githubusercontent.com/Dimi-Sama/Dimi-Sama/live/feed.svg" alt="Derniers commits, pull requests et releases" width="100%">
 
 </div>
-
-</details>
 
 <br>
 
