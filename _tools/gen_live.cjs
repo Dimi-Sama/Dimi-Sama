@@ -21,7 +21,7 @@ const ago = (iso) => {
 /* Les missions. `repo` : données en direct et lien ; sans dépôt, la carte reste fixe. */
 const MISSIONS = [
   { file: "m-orbitals", repo: "OrbitalsPCRecomp", title: "ORBITALS PC", accent: C.magenta, d1: "Un jeu Switch 2 en natif sur PC,", d2: "sans émulateur. Windows, Linux, Deck.", status: "EN LIGNE" },
-  { file: "m-apex", repo: "apex-studio", title: "APEX STUDIO", accent: C.cyan, d1: "Add-on Blender : les voitures et", d2: "circuits de tes jeux, façon anime.", status: "EN TEST" },
+  { file: "m-apex", repo: "apex-studio", title: "APEX STUDIO", accent: C.cyan, tag: "Blender 5.3+", d1: "Add-on Blender : les voitures et", d2: "circuits de tes jeux, façon anime.", status: "EN TEST" },
   { file: "m-oga", repo: "open-games-awards", title: "OPEN GAMES AWARDS", accent: C.blue, d1: "Vote, dashboard, recommandations IA", d2: "et profils de joueurs (K-Means).", status: "EN LIGNE" },
   { file: "m-fgo", title: "FGO ARCADE // PORTABLE", accent: C.yellow, d1: "Libérer un jeu d'arcade de sa borne :", d2: "moteur Vulkan maison + lanceur.", status: "CLASSIFIÉ", reward: "60 FPS · saccades ÷ 4" },
   { file: "m-homelab", title: "HOMELAB // NAS + DEBIAN", accent: C.violet, d1: "Stockage fiable + serveur de calcul,", d2: "accès distant chiffré, automatisé.", status: "EN LIGNE", reward: "16 To · 2 disques de marge" },
@@ -80,7 +80,7 @@ function mission(m, n, repo) {
     return `<rect x="${x}" y="${72 - h}" width="5" height="${h}" fill="${v ? m.accent : "#1A2A52"}"><animate attributeName="height" values="0;${h}" dur="${0.4 + i * 0.07}s"/><animate attributeName="y" values="72;${72 - h}" dur="${0.4 + i * 0.07}s"/></rect>`;
   }).join("") : `<g transform="translate(386 62)" fill="none" stroke="${m.accent}"><circle r="15" stroke-dasharray="16 7" stroke-width="1.6"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="7s" repeatCount="indefinite"/></circle><path d="M-24 0H-8M8 0H24M0 -24V-8M0 8V24" stroke-opacity=".6"/></g>`;
   const chips = repo
-    ? [repo.stargazerCount ? `★ ${repo.stargazerCount}` : null, repo.latestRelease?.tagName, `signal : ${ago(repo.pushedAt)}`].filter(Boolean)
+    ? [repo.languages.edges[0]?.node.name, m.tag, repo.stargazerCount ? `★ ${repo.stargazerCount}` : null, repo.latestRelease?.tagName].filter(Boolean)
     : [m.reward];
   let x = 22;
   const row = chips.map((c) => {
