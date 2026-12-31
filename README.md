@@ -1,88 +1,52 @@
-<div align="center">
+<img src="https://raw.githubusercontent.com/Dimi-Sama/Dimi-Sama/live/banner.svg" alt="Dimi-Sama. Game recompilation, Blender tools, data and AI." width="100%">
 
-<img src="assets/banner.svg" alt="DIMI-SAMA — netrunner, Data et IA, développeur d'applications" width="100%">
+<img src="assets/galbrena-smile.gif" alt="Galbrena (Wuthering Waves) qui sourit" width="230" align="right" hspace="16">
 
-<img src="assets/typing.svg" alt="Développeur d'applications en route vers la Data et IA. Je libère des jeux d'arcade de leur borne. Je transforme des données en recommandations. Création 3D, homelab. Fan de JRPG et d'animes." width="100%">
+### Salut choom, bienvenue dans ma zone.
 
-</div>
+Je transforme des jeux console et arcade en programmes natifs pour PC, je crée des outils pour Blender et je fais parler les données. Le reste du temps : homelab, JRPG (*Xenoblade*, *Fire Emblem*, *Persona*) et animes (*Steins;Gate*, *86*, *Fate/Zero*).
 
-<br>
+**EN** · I turn console and arcade games into native PC programs, build Blender tools and make data talk. The rest of the time: homelab, JRPGs and anime.
 
-<div align="center"><img src="assets/h-01-roster.svg" alt="01 — ROSTER" width="100%"></div>
+[X](https://x.com/11cherxn_) · [Instagram](https://www.instagram.com/ShikiKaizer_/) · [TikTok](https://www.tiktok.com/@ShikiKaizer_)
 
-<table>
-<tr>
-<td width="38%" align="center" valign="middle">
-
-<img src="assets/galbrena-smile.gif" alt="Galbrena (Wuthering Waves) qui sourit" width="290"><br>
-<sub><b>GALBRENA</b> · Wuthering Waves</sub>
-
-</td>
-<td width="62%" valign="top">
-
-### Salut choom, bienvenue dans ma zone. · Hey choom, welcome to my zone.
-
-**FR** — Ici on parle d'**univers** et de **projets** : de la data qui recommande, des jeux qu'on libère de leur borne, un homelab qui ronronne et de la 3D sous Blender.
-Fan de **JRPG** (*Xenoblade*, *Fire Emblem*, *Final Fantasy*, *Persona*) et d'**animes** (*Steins;Gate*, *86*, *Fate/Zero*, *Gurren Lagann*)… et de bien d'autres, parce que j'adore les jeux et les animes.
-
-**EN** — Here it's all about **worlds** and **projects**: data that recommends, games freed from their arcade cabinets, a humming homelab and 3D work in Blender.
-**JRPG** fan (*Xenoblade*, *Fire Emblem*, *Final Fantasy*, *Persona*) and **anime** fan (*Steins;Gate*, *86*, *Fate/Zero*, *Gurren Lagann*)… and plenty more, because I simply love games and anime.
-
-> *Dans cette ville, tout le monde vend des données. Moi, je les fais parler.*
-> *In this city, everyone sells data. I make it talk.*
-
-Aussi connu sous le nom de · Also known as **ShikiKaizer_** — [X (@11cherxn_)](https://x.com/11cherxn_) · [Instagram](https://www.instagram.com/ShikiKaizer_/) · [TikTok](https://www.tiktok.com/@ShikiKaizer_)
-
-</td>
-</tr>
-</table>
+<br clear="both">
 
 <table>
 <tr>
-<td width="33%" align="center" valign="top"><img src="assets/acheron.gif" alt="Acheron, Honkai: Star Rail, pensive" width="100%"><br><b>DATA &amp; IA</b><br><sub>Acheron · Honkai: Star Rail</sub><br><sub>Recommandations expliquées, profils de joueurs, tableaux de bord.</sub></td>
-<td width="34%" align="center" valign="top"><img src="assets/lucia.gif" alt="Lucia, regard rouge, Punishing: Gray Raven" width="100%"><br><b>PRÉSERVATION DE JEUX</b><br><sub>Lucia · Punishing: Gray Raven</sub><br><sub>Libérer des jeux de leur borne ou de leur console, jouables sur PC.</sub></td>
-<td width="33%" align="center" valign="top"><img src="assets/galbrena-action.gif" alt="Galbrena en plein combat, éclairs bleus" width="100%"><br><b>HOMELAB &amp; SYSTÈMES</b><br><sub>Galbrena · Wuthering Waves</sub><br><sub>NAS, serveur Debian, tout est automatisé.</sub></td>
+<td width="33%" align="center" valign="top"><img src="assets/lucia.gif" alt="Lucia, Punishing: Gray Raven" width="100%"><br><b>Game preservation</b><br><sub>Lucia · Punishing: Gray Raven</sub></td>
+<td width="33%" align="center" valign="top"><img src="assets/galbrena-action.gif" alt="Galbrena en plein combat, Wuthering Waves" width="100%"><br><b>3D, Blender &amp; homelab</b><br><sub>Galbrena · Wuthering Waves</sub></td>
+<td width="33%" align="center" valign="top"><img src="assets/acheron.gif" alt="Acheron pensive, Honkai: Star Rail" width="100%"><br><b>Data &amp; AI</b><br><sub>Acheron · Honkai: Star Rail</sub></td>
 </tr>
 </table>
 
-<br>
-
-<div align="center"><img src="assets/h-02-missions.svg" alt="02 — MISSIONS" width="100%"></div>
+## Projets · Projects
 
 <div align="center">
 
-<a href="https://github.com/Dimi-Sama/OrbitalsPCRecomp"><img src="https://raw.githubusercontent.com/Dimi-Sama/Dimi-Sama/live/m-orbitals.svg" alt="Orbitals PC : un jeu Switch 2 en natif sur PC" width="49%"></a> <a href="https://github.com/Dimi-Sama/apex-studio"><img src="https://raw.githubusercontent.com/Dimi-Sama/Dimi-Sama/live/m-apex.svg" alt="Apex Studio : add-on Blender, en test" width="49%"></a> <a href="https://github.com/Dimi-Sama/open-games-awards"><img src="https://raw.githubusercontent.com/Dimi-Sama/Dimi-Sama/live/m-oga.svg" alt="Open Games Awards" width="49%"></a> <img src="https://raw.githubusercontent.com/Dimi-Sama/Dimi-Sama/live/m-fgo.svg" alt="FGO Arcade Portable : dépôt pas encore prêt" width="49%"> <img src="https://raw.githubusercontent.com/Dimi-Sama/Dimi-Sama/live/m-homelab.svg" alt="Homelab : NAS et serveur Debian" width="49%">
+<!-- projects:start (généré par _tools/gen_live.cjs, ne pas modifier à la main) -->
+<a href="https://github.com/Dimi-Sama/OrbitalsPCRecomp"><img src="https://raw.githubusercontent.com/Dimi-Sama/Dimi-Sama/live/p-OrbitalsPCRecomp.svg" alt="Liftoff: Native PC port of Orbitals for Windows, Linux and Steam Deck, by static recompilation." width="400"></a> <a href="https://github.com/Dimi-Sama/Project-Chaldea"><img src="https://raw.githubusercontent.com/Dimi-Sama/Dimi-Sama/live/p-Project-Chaldea.svg" alt="Project Chaldea: Fate/Grand Order Arcade as a native program, freed from its arcade cabinet." width="400"></a> <a href="https://github.com/Dimi-Sama/MechanizedRecomp"><img src="https://raw.githubusercontent.com/Dimi-Sama/Dimi-Sama/live/p-MechanizedRecomp.svg" alt="MechanizedRecomp: Armored Core: Verdict Day, from PS3 to a native program for PC and Steam Deck." width="400"></a> <a href="https://github.com/Dimi-Sama/Silver-Palace-Shader"><img src="https://raw.githubusercontent.com/Dimi-Sama/Dimi-Sama/live/p-Silver-Palace-Shader.svg" alt="Silver Palace Shader: Anime material library for Blender EEVEE: time of day, rain and fire." width="400"></a> <a href="https://github.com/Dimi-Sama/apex-studio"><img src="https://raw.githubusercontent.com/Dimi-Sama/Dimi-Sama/live/p-apex-studio.svg" alt="Apex Studio: Blender add-on to animate the cars and tracks of the games you own." width="400"></a> <a href="https://github.com/Dimi-Sama/open-games-awards"><img src="https://raw.githubusercontent.com/Dimi-Sama/Dimi-Sama/live/p-open-games-awards.svg" alt="Open Games Awards: Game awards platform with analytics, player profiles and explained recommendations." width="400"></a>
+<!-- projects:end -->
 
 </div>
 
-<sub>Étoiles, versions et activité se mettent à jour toutes les 6 heures. Les contrats « classifiés » sont des dépôts privés.</sub>
+## Activité · Activity
 
-<br>
+<img src="https://raw.githubusercontent.com/Dimi-Sama/Dimi-Sama/live/activity.svg" alt="Téléchargements, étoiles, contributions et dernières versions" width="100%">
 
-<div align="center"><img src="assets/h-03-loadout.svg" alt="03 — LOADOUT" width="100%"></div>
+## Stack
 
-<div align="center"><img src="assets/loadout.svg" alt="Compétences : Python, pandas, scikit-learn, SQL, PostgreSQL, Elasticsearch, JavaScript, React, TypeScript, PHP, Java, Docker, Linux, TrueNAS, Blender" width="100%"></div>
-
-<br>
-
-<div align="center"><img src="assets/h-04-live.svg" alt="04 — LIVE FEED" width="100%"></div>
-
-<div align="center">
-
-<img src="https://raw.githubusercontent.com/Dimi-Sama/Dimi-Sama/live/stats.svg" alt="Étoiles, forks, pull requests, contributions et langages" width="100%">
-<img src="https://raw.githubusercontent.com/Dimi-Sama/Dimi-Sama/live/skyline.svg" alt="Activité de l'année en forme de ville" width="100%">
-<img src="https://raw.githubusercontent.com/Dimi-Sama/Dimi-Sama/live/feed.svg" alt="Derniers commits, pull requests et releases" width="100%">
-
-</div>
-
-<br>
-
-<div align="center"><img src="assets/divider.svg" alt="" width="100%"></div>
+| | |
+|:--|:--|
+| **Game preservation** | C · Rust · Vulkan |
+| **Data & AI** | Python · pandas · scikit-learn · SQL / PostgreSQL · Elasticsearch / Kibana |
+| **Apps** | TypeScript / Next.js · React · FastAPI · PHP / CakePHP · Java / Spring Boot · Flutter |
+| **3D & homelab** | Blender · Docker · Debian · TrueNAS / ZFS |
 
 <div align="center">
 <sub>
-Fan content : Galbrena (Wuthering Waves) et Lucia (Punishing: Gray Raven) © Kuro Games · Acheron (Honkai: Star Rail) © HoYoverse.<br>
-GIF via Tenor. Ce profil n'est affilié à aucun studio. Les visuels animés (bannière, HUD, jauges) sont faits maison en SVG.<br>
+Fan content : Galbrena (Wuthering Waves) et Lucia (Punishing: Gray Raven) © Kuro Games · Acheron (Honkai: Star Rail) © HoYoverse. GIF via Tenor.<br>
+Les images des projets appartiennent à leurs ayants droit. Ce profil n'est affilié à aucun studio.<br>
 <b>El Psy Kongroo.</b>
 </sub>
 </div>
