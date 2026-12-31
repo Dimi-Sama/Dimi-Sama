@@ -56,7 +56,7 @@ const text = (x, y, size, fill, s, more = "") => `<text x="${x}" y="${y}" font-s
 const character = (name, x, y, w, h, bottom) => `<defs><linearGradient id="mx" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".45" stop-color="#fff"/></linearGradient>
 <linearGradient id="my" x2="0" y2="1"><stop offset=".6" stop-color="${BG}" stop-opacity="0"/><stop offset=".97" stop-color="${BG}"/></linearGradient>
 <mask id="m"><rect x="${x}" y="0" width="${w}" height="${bottom}" fill="url(#mx)"/></mask></defs>
-<g mask="url(#m)"><image href="data:image/webp;base64,${b64(path.join(ROOT, "assets", `${name}.webp`))}" x="${x}" y="${y}" width="${w}" height="${h}"/><rect x="${x}" y="0" width="${w}" height="${bottom}" fill="url(#my)"/></g>`;
+<g mask="url(#m)"><image href="data:image/webp;base64,${b64(path.join(ROOT, "assets", `${name}.webp`))}" x="${x}" y="${y}" width="${w}" height="${h}"/><rect x="${x}" y="0" width="${w}" height="${bottom + 6}" fill="url(#my)"/></g>`;
 
 function wrap(s, chars, lines) {
   const out = [""];
