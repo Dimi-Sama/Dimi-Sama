@@ -19,14 +19,14 @@ const CUSTOM = {
   "MechanizedRecomp": { title: "MechanizedRecomp", text: "Armored Core: Verdict Day, from PS3 to a native program for PC and Steam Deck." },
   "Silver-Palace-Shader": { title: "Silver Palace Shader", text: "Anime material library for Blender EEVEE: time of day, rain and fire." },
   "apex-studio": { title: "Apex Studio", text: "Blender add-on to animate the cars and tracks of the games you own." },
-  "open-games-awards": { title: "Open Games Awards", text: "Game awards platform with analytics, player profiles and explained recommendations." },
+  "open-games-awards": { title: "Open Games Awards", text: "Full-stack game awards platform: nominations, votes and player profiles." },
 };
 
-/* Une couleur par personnage, une couleur par domaine. Le premier qui correspond gagne. */
+/* Une couleur par domaine. Le premier qui correspond gagne. */
 const DOMAINS = [
   { name: "Game preservation", color: "#FF6B78", topics: ["static-recompilation", "recompilation", "game-preservation"] },
   { name: "3D & Blender", color: "#6FA8FF", topics: ["blender", "blender-addon", "shaders"] },
-  { name: "Data & AI", color: "#B79CFF", topics: ["data-science", "machine-learning", "data"] },
+  { name: "Web app", color: "#B79CFF", topics: ["nextjs", "fastapi", "react", "web"] },
 ];
 const OTHER = { name: "Project", color: "#A9B4C7" };
 
@@ -100,10 +100,10 @@ const pick = (repos) => repos
 function banner() {
   const W = 1200, H = 300;
   const glow = (cx, cy, r, color, i) => `<circle class="g g${i}" cx="${cx}" cy="${cy}" r="${r}" fill="url(#c${i})"/><defs><radialGradient id="c${i}"><stop offset="0" stop-color="${color}" stop-opacity=".62"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></radialGradient></defs>`;
-  return svg(W, H, "Dimi-Sama. Game recompilation, Blender tools, data and AI.",
+  return svg(W, H, "Dimi-Sama. Game recompilation and Blender tools.",
     glow(700, 300, 300, "#2F6BFF", 0) + glow(930, 60, 290, "#7B4DFF", 1) + glow(1150, 280, 300, "#E5283F", 2)
     + text(64, 158, 92, INK, "Dimi-Sama", `class="b" letter-spacing="-3"`)
-    + text(69, 212, 25, "#D5DBE6", "Game recompilation, Blender tools, data & AI"),
+    + text(69, 212, 25, "#D5DBE6", "Game recompilation & Blender tools"),
     `.g{animation:d 14s ease-in-out infinite alternate}.g1{animation-duration:18s;animation-direction:alternate-reverse}.g2{animation-duration:22s}@keyframes d{from{transform:translate(-50px,14px)}to{transform:translate(50px,-22px)}}`);
 }
 
