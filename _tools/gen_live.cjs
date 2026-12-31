@@ -12,6 +12,7 @@ const ROOT = path.join(__dirname, "..");
 const OUT = process.argv[2] || path.join(ROOT, "dist");
 const LIVE = `https://raw.githubusercontent.com/${LOGIN}/${LOGIN}/live`;
 const MAX_PROJECTS = 8;
+const HIDDEN = ["open-games-awards"]; // dépôts à ne pas montrer
 
 const CUSTOM = {
   "OrbitalsPCRecomp": { title: "Liftoff", text: "Native PC port of Orbitals for Windows, Linux and Steam Deck, by static recompilation." },
@@ -19,7 +20,6 @@ const CUSTOM = {
   "MechanizedRecomp": { title: "MechanizedRecomp", text: "Armored Core: Verdict Day, from PS3 to a native program for PC and Steam Deck." },
   "Silver-Palace-Shader": { title: "Silver Palace Shader", text: "Anime material library for Blender EEVEE: time of day, rain and fire." },
   "apex-studio": { title: "Apex Studio", text: "Blender add-on to animate the cars and tracks of the games you own." },
-  "open-games-awards": { title: "Open Games Awards", text: "Full-stack game awards platform: nominations, votes and player profiles." },
 };
 
 /* Une couleur par domaine. Le premier qui correspond gagne. */
@@ -51,6 +51,12 @@ const svg = (W, H, label, body, css = "", margin = 0) => `<svg xmlns="http://www
 </svg>
 `;
 const text = (x, y, size, fill, s, more = "") => `<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" ${more}>${esc(s)}</text>`;
+
+/* Un personnage animé qui se fond dans le panneau, à droite. */
+const character = (name, x, y, w, h, bottom) => `<defs><linearGradient id="mx" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".45" stop-color="#fff"/></linearGradient>
+<linearGradient id="my" x2="0" y2="1"><stop offset=".6" stop-color="${BG}" stop-opacity="0"/><stop offset=".97" stop-color="${BG}"/></linearGradient>
+<mask id="m"><rect x="${x}" y="0" width="${w}" height="${bottom}" fill="url(#mx)"/></mask></defs>
+<g mask="url(#m)"><image href="data:image/webp;base64,${b64(path.join(ROOT, "assets", `${name}.webp`))}" x="${x}" y="${y}" width="${w}" height="${h}"/><rect x="${x}" y="0" width="${w}" height="${bottom}" fill="url(#my)"/></g>`;
 
 function wrap(s, chars, lines) {
   const out = [""];
@@ -93,7 +99,7 @@ async function load() {
 }
 
 const pick = (repos) => repos
-  .filter((r) => r.name !== LOGIN && !r.isArchived && r.description && r.topics.length)
+  .filter((r) => r.name !== LOGIN && !HIDDEN.includes(r.name) && !r.isArchived && r.description && r.topics.length)
   .sort((a, b) => b.stargazerCount - a.stargazerCount || b.pushedAt.localeCompare(a.pushedAt))
   .slice(0, MAX_PROJECTS);
 
@@ -101,11 +107,37 @@ function banner() {
   const W = 1200, H = 300;
   const glow = (cx, cy, r, color, i) => `<circle class="g g${i}" cx="${cx}" cy="${cy}" r="${r}" fill="url(#c${i})"/><defs><radialGradient id="c${i}"><stop offset="0" stop-color="${color}" stop-opacity=".62"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></radialGradient></defs>`;
   return svg(W, H, "Dimi-Sama. Game recompilation and Blender tools.",
-    glow(700, 300, 300, "#2F6BFF", 0) + glow(930, 60, 290, "#7B4DFF", 1) + glow(1150, 280, 300, "#E5283F", 2)
+    glow(560, 330, 300, "#2F6BFF", 0) + glow(800, 20, 280, "#7B4DFF", 1)
+    + character("galbrena", 720, -50, 480, 480, H)
     + text(64, 158, 92, INK, "Dimi-Sama", `class="b" letter-spacing="-3"`)
     + text(69, 212, 25, "#D5DBE6", "Game recompilation & Blender tools"),
-    `.g{animation:d 14s ease-in-out infinite alternate}.g1{animation-duration:18s;animation-direction:alternate-reverse}.g2{animation-duration:22s}@keyframes d{from{transform:translate(-50px,14px)}to{transform:translate(50px,-22px)}}`);
+    `.g{animation:d 14s ease-in-out infinite alternate}.g1{animation-duration:18s;animation-direction:alternate-reverse}@keyframes d{from{transform:translate(-50px,14px)}to{transform:translate(50px,-22px)}}`);
 }
+
+function projectsHeader() {
+  const W = 1200, H = 260;
+  return svg(W, H, "Projects", character("lucia", 560, -50, 640, 362, H)
+    + text(48, 138, 60, INK, "Projects", `class="b" letter-spacing="-2"`)
+    + text(51, 182, 22, SOFT, "Native game ports and Blender tools"), "", 14);
+}
+
+/* Nombre impair de projets : le premier prend toute la largeur. */
+function wideCard(r) {
+  const W = 1608, H = 420, side = 860, x = side + 44;
+  const file = path.join(ROOT, "assets", "covers", `${r.name}.jpg`);
+  const cover = fs.existsSync(file)
+    ? `<image class="z" href="data:image/jpeg;base64,${b64(file)}" width="${side}" height="${H}" preserveAspectRatio="xMidYMid slice"/>`
+    : `<rect width="${side}" height="${H}" fill="${r.domain.color}" opacity=".35"/>`;
+  const facts = [r.latestRelease?.tagName, r.stargazerCount ? `★ ${num(r.stargazerCount)}` : null, r.downloads >= 50 ? `${num(r.downloads)} downloads` : null, r.primaryLanguage?.name].filter(Boolean).join("   ");
+  return svg(W, H, `${r.title}: ${r.text}`, `<clipPath id="t"><rect width="${side}" height="${H}"/></clipPath><g clip-path="url(#t)">${cover}</g><rect x="${side}" width="4" height="${H}" fill="${r.domain.color}"/>`
+    + text(x, 74, 24, r.domain.color, r.domain.name)
+    + text(x, 140, 54, INK, cut(r.title, 22), `class="b" letter-spacing="-1.2"`)
+    + wrap(r.text, 44, 3).map((l, i) => text(x, 196 + i * 38, 27, SOFT, l)).join("")
+    + text(x, 340, 25, INK, facts, `xml:space="preserve"`)
+    + text(x, 378, 23, SOFT, `updated ${ago(r.pushedAt)}`), ZOOM, 32);
+}
+
+const ZOOM = `.z{transform-origin:50% 50%;animation:z 16s ease-in-out infinite alternate}@keyframes z{from{transform:scale(1)}to{transform:scale(1.07)}}`;
 
 function card(r) {
   const W = 800, H = 560, top = 340;
@@ -122,8 +154,7 @@ function card(r) {
     + wrap(r.text, 52, 2).map((l, i) => text(36, 446 + i * 34, 25, SOFT, l)).join("")
     + text(36, 532, 23, INK, facts, `xml:space="preserve"`)
     + text(W - 36, 532, 23, SOFT, `updated ${ago(r.pushedAt)}`, `text-anchor="end"`);
-  return svg(W, H, `${r.title}: ${r.text}`, body,
-    `.z{transform-origin:50% 50%;animation:z 16s ease-in-out infinite alternate}@keyframes z{from{transform:scale(1)}to{transform:scale(1.07)}}`, 20);
+  return svg(W, H, `${r.title}: ${r.text}`, body, ZOOM, 20);
 }
 
 function activity(u) {
@@ -131,6 +162,7 @@ function activity(u) {
   const sum = (key) => u.repos.reduce((s, r) => s + r[key], 0);
   const figures = [[num(sum("downloads")), "downloads"], [num(sum("stargazerCount")), "stars"],
     [num(cal.totalContributions), "contributions this year"], [num(u.merged.totalCount), "merged pull requests"]];
+  const top = 230;
   let body = figures.map(([v, name], i) => text(48 + i * 282, 92, 50, INK, v, `class="b" letter-spacing="-1.5"`) + text(48 + i * 282, 126, 19, SOFT, name)).join("");
   // une barre par jour ; racine carrée pour que les jours calmes restent visibles
   const days = cal.weeks.flatMap((w) => w.contributionDays.map((d) => d.contributionCount)).slice(-60);
@@ -147,7 +179,8 @@ function activity(u) {
     const y = 406 + i * 36;
     body += `<circle cx="54" cy="${y - 7}" r="5" fill="${r.domain.color}"/>` + text(74, y, 20, INK, r.title) + text(440, y, 20, SOFT, r.latestRelease.tagName) + text(W - 48, y, 20, SOFT, ago(r.latestRelease.publishedAt), `text-anchor="end"`);
   });
-  return svg(W, releases.length ? 406 + releases.length * 36 : 336, figures.map((f) => f.join(" ")).join(", "), body,
+  const head = character("acheron", 560, -40, 640, 362, 268) + text(48, 138, 60, INK, "Activity", `class="b" letter-spacing="-2"`) + text(51, 182, 22, SOFT, "Live from GitHub, refreshed every 6 hours");
+  return svg(W, top + (releases.length ? 406 + releases.length * 36 : 336), figures.map((f) => f.join(" ")).join(", "), `${head}<g transform="translate(0 ${top})">${body}</g>`,
     `.w{transform-box:fill-box;transform-origin:50% 100%;animation:u .7s cubic-bezier(.2,.8,.2,1) backwards}@keyframes u{from{transform:scaleY(0)}}`);
 }
 
@@ -156,7 +189,7 @@ function updateReadme(projects) {
   const file = path.join(ROOT, "README.md"), before = fs.readFileSync(file, "utf8");
   const zone = /(<!-- projects:start[^>]*-->)[\s\S]*?(<!-- projects:end -->)/;
   if (!zone.test(before)) throw new Error("repères projects:start / projects:end absents du README");
-  const links = projects.map((r) => `<a href="${r.url}"><img src="${LIVE}/p-${r.name}.svg" alt="${esc(`${r.title}: ${r.text}`)}" width="400"></a>`).join(" ");
+  const links = projects.map((r, i) => `<a href="${r.url}"><img src="${LIVE}/p-${r.name}.svg" alt="${esc(`${r.title}: ${r.text}`)}" width="${i === 0 && projects.length % 2 ? 804 : 400}"></a>`).join(" ");
   const after = before.replace(zone, (_, a, b) => `${a}\n${links}\n${b}`);
   if (after !== before) fs.writeFileSync(file, after);
 }
@@ -165,8 +198,8 @@ function updateReadme(projects) {
   const u = await load(), projects = pick(u.repos);
   if (!projects.length) throw new Error("aucun projet trouvé, on garde les visuels en place");
   fs.mkdirSync(OUT, { recursive: true });
-  const files = { banner: banner(), activity: activity(u) };
-  projects.forEach((r) => (files[`p-${r.name}`] = card(r)));
+  const files = { banner: banner(), projects: projectsHeader(), activity: activity(u) };
+  projects.forEach((r, i) => (files[`p-${r.name}`] = i === 0 && projects.length % 2 ? wideCard(r) : card(r)));
   for (const [name, content] of Object.entries(files)) fs.writeFileSync(path.join(OUT, `${name}.svg`), content);
   updateReadme(projects);
   console.log(Object.keys(files).join(" "));

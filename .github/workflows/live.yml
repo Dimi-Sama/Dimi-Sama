@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["_tools/**", "assets/covers/**", ".github/workflows/live.yml"]
+    paths: ["_tools/**", "assets/**", ".github/workflows/live.yml"]
 permissions:
   contents: write
 concurrency:
